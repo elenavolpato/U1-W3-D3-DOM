@@ -72,3 +72,6 @@ button:hover {
   display: none;
   margin: auto;
 }
+input[type="checkbox"] {
+  margin-right: 1rem;
+}
