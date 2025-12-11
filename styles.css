@@ -67,7 +67,8 @@ button:hover {
   background-color: #006b8b;
 }
 
-#removeAllBtn {
+#removeAllBtn,
+#allCompleted {
   display: none;
   margin: auto;
 }
