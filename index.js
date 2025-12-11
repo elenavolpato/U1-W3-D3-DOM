@@ -1,11 +1,12 @@
 let i = 1;
 
 const addTaskBtn = document.getElementById("addTaskBtn");
+
 addTaskBtn.onclick = function () {
   const inputValue = document.querySelector("input").value;
 
   if (inputValue === "") {
-    return alert("Please insert text");
+    return alert("Prego inserire una ativitá");
   } else {
     const taskList = document.getElementById("taskList");
 
@@ -18,7 +19,10 @@ addTaskBtn.onclick = function () {
     checkbox.type = "checkbox";
     checkbox.name = `task-${i}`;
 
-    const textValue = document.createTextNode(" " + inputValue + " ");
+    const textValue = document.createElement("p");
+    textValue.innerText = " " + inputValue + " ";
+    textValue.style.display = "inline-block";
+    textValue.style.width = "70%";
 
     const removeTaskBtn = document.createElement("button");
     removeTaskBtn.innerText = "Cancella";
@@ -44,8 +48,11 @@ addTaskBtn.onclick = function () {
     li.appendChild(removeTaskBtn);
     ul.appendChild(li);
 
-    //document.querySelector("input").value = "";
+    document.querySelector("input").value = "";
 
     document.getElementById("removeAllBtn").style.display = "block";
   }
+};
+document.getElementById("removeAllBtn").onclick = function () {
+  document.querySelectorAll("li").forEach((li) => li.remove());
 };
